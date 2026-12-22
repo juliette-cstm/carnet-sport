@@ -16,17 +16,22 @@ public class CarnetSport {
     /**
      * @param args the command line arguments
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws java.io.IOException {
         // TODO code application logic here
 
         Scanner sc = new Scanner(System.in);
         List<String> seances = new ArrayList<>();
+        Path f = Path.of("seances.txt");
+        if (Files.exists(f)) {
+            seances.addAll(Files.readAllLines(f));
+        }
         while (true) {
             System.out.println("1.Ajouter 2.Afficher 3.Total 0.Quitter");
             String choix = sc.nextLine();
             if (choix.equals("0")) {
                 break;
             }
+            Files.write(f, seances);
             if (choix.equals("1")) {
                 System.out.println("Sport ?");
                 String sport = sc.nextLine();
