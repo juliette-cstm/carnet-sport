@@ -27,14 +27,18 @@ public class CarnetSport {
             if (choix.equals("0")) {
                 break;
             }
-            if(choix.equals("1")) {
+            if (choix.equals("1")) {
                 System.out.println("Sport ?");
                 String sport = sc.nextLine();
                 System.out.println("Minutes ?");
                 int duree = Integer.parseInt(sc.nextLine());
                 seances.add(sport + ";" + duree);
             }
-            // ICI
+            if (choix.equals("2")) {
+                for (String s : seances) {
+                    System.out.println(s.replace(";", " : ") + " min");
+                }
+            }// ICI
         }
     }
 }
