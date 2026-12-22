@@ -3,8 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package carnetsport;
+
 import java.util.*;
 import java.nio.file.*;
+
 /**
  *
  * @author juliettecostamagna
@@ -16,13 +18,22 @@ public class CarnetSport {
      */
     public static void main(String[] args) {
         // TODO code application logic here
- 
-        Scanner sc = new Scanner(System.in);
 
+        Scanner sc = new Scanner(System.in);
+        List<String> seances = new ArrayList<>();
         while (true) {
             System.out.println("1.Ajouter 2.Afficher 3.Total 0.Quitter");
             String choix = sc.nextLine();
-            if (choix.equals("0")) break;
+            if (choix.equals("0")) {
+                break;
+            }
+            if(choix.equals("1")) {
+                System.out.println("Sport ?");
+                String sport = sc.nextLine();
+                System.out.println("Minutes ?");
+                int duree = Integer.parseInt(sc.nextLine());
+                seances.add(sport + ";" + duree);
+            }
             // ICI
         }
     }
