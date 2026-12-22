@@ -38,6 +38,13 @@ public class CarnetSport {
                 for (String s : seances) {
                     System.out.println(s.replace(";", " : ") + " min");
                 }
+            }
+            if (choix.equals("3")) {
+                int total = 0;
+                for (String s : seances) {
+                    total += Integer.parseInt(s.split(";")[1]);
+                }
+                System.out.println("Total : " + total + " min");
             }// ICI
         }
     }
